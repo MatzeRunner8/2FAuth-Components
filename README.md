@@ -1,5 +1,9 @@
 # 2FAuth-Components
 
+> **Unofficial fork by justbox** – source of the components used in [MatzeRunner8/2FAuth-portable](https://github.com/MatzeRunner8/2FAuth-portable) (branch `jb-de`).
+> Changes: rebuilt `dist`, dependencies updated (vue-i18n 11.4.29, `pnpm audit`: 0), "open in browser" for QR content limited to http/https in a new tab.
+> Original: [Bubka/2FAuth-Components](https://github.com/Bubka/2FAuth-Components). Not affiliated with the 2FAuth project.
+
 A vue.js components library to build the 2FAuth web app & web extension.
 
 > 2FAuth is a web app for managing your Two-Factor Authentication (2FA) accounts and generating their security codes.
