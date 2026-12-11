@@ -7,6 +7,9 @@ overrides:
   '@intlify/core-base@>=11.0.0 <11.1.10': '>=11.1.10'
   vue-i18n@>=11.0.0 <11.1.10: '>=11.1.10'
   '@eslint/plugin-kit@<0.3.4': '>=0.3.4'
+  # jb: test-only tooling (js-beautify via @vue/test-utils), audit fixes
+  'glob@>=13.0.5 <14.0.6': '^14.0.6'
+  'minimatch@>=7.0.0 <11.0.8': '^11.0.8'
 
 # The workspace uses the hoisted nodeLinker to avoid npm error
 # when its node_modules dir is browsed by 2FAuth/WebExt npm commands.

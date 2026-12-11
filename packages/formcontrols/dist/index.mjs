@@ -1,5 +1,5 @@
-import { createElementBlock as s, openBlock as l, normalizeClass as f, renderSlot as A, createTextVNode as I, toDisplayString as c, createElementVNode as i, createCommentVNode as o, createVNode as S, unref as t, withCtx as F, useAttrs as H, computed as B, withDirectives as K, vModelCheckbox as W, withKeys as E, withModifiers as N, createBlock as v, mergeProps as z, ref as T, mergeModels as Z, useModel as J, Fragment as R, renderList as U, vModelSelect as Q } from "vue";
-import { LucideChevronRight as x, LucideLock as C, LucideEyeOff as X, LucideEye as Y, LucideLockOpen as _ } from "lucide-vue-next";
+import { openBlock as l, createElementBlock as s, normalizeClass as u, renderSlot as A, createTextVNode as I, toDisplayString as c, createElementVNode as i, createVNode as S, unref as t, withCtx as F, createCommentVNode as o, useAttrs as G, computed as C, withDirectives as K, vModelCheckbox as H, withKeys as E, withModifiers as p, mergeProps as z, createBlock as v, ref as T, useModel as Z, Fragment as R, renderList as U, vModelSelect as J, mergeModels as Q } from "vue";
+import { LucideChevronRight as D, LucideLock as N, LucideEyeOff as X, LucideEye as Y, LucideLockOpen as _ } from "@lucide/vue";
 import { LucideGenericIcon as O } from "@2fauth/ui";
 import { UseColorMode as j } from "@vueuse/components";
 import { useColorMode as ee } from "@vueuse/core";
@@ -33,7 +33,7 @@ const te = ["type", "disabled"], q = {
     return (a, y) => (l(), s("button", {
       type: e.nativeType,
       disabled: e.isLoading || e.isDisabled,
-      class: f({
+      class: u({
         button: !0,
         [`${e.color}`]: !0,
         "is-loading": e.isLoading
@@ -47,7 +47,7 @@ const te = ["type", "disabled"], q = {
 }, le = { class: "field is-grouped" }, ae = { class: "control" }, ie = {
   key: 0,
   class: "control"
-}, yt = {
+}, gt = {
   __name: "FormButtons",
   props: {
     showCancelButton: {
@@ -161,10 +161,10 @@ function w(e) {
     valErrorId: "valError" + e[0].toUpperCase() + e.toLowerCase().slice(1)
   };
 }
-const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-describedby"], de = ["for", "onKeypress"], oe = { class: "icon-text" }, re = {
+const se = ["id", "name", "disabled", "aria-describedby"], ne = ["for", "onKeypress"], de = { class: "icon-text" }, oe = {
   key: 0,
   class: "icon"
-}, ue = ["id"], ht = /* @__PURE__ */ Object.assign({
+}, re = ["id"], bt = /* @__PURE__ */ Object.assign({
   inheritAttrs: !1
 }, {
   __name: "FormCheckbox",
@@ -189,11 +189,13 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
     },
     isIndented: Boolean,
     isDisabled: Boolean,
-    isLocked: Boolean
+    isLocked: Boolean,
+    isWarning: Boolean,
+    isDanger: Boolean
   },
   emits: ["update:modelValue"],
   setup(e, { emit: n }) {
-    const a = e, y = n, b = $("legend", a.fieldName).inputId, d = H(), r = B({
+    const a = e, y = n, b = $("legend", a.fieldName).inputId, d = G(), r = C({
       get() {
         return a.modelValue;
       },
@@ -204,12 +206,14 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
     function m() {
       d.disabled != !0 && (r.value = !r.value);
     }
-    return (k, L) => (l(), s("div", se, [
+    return (k, L) => (l(), s("div", {
+      class: u(["field is-flex", { "is-left-bordered-warning": e.isWarning, "is-left-bordered-danger": e.isDanger }])
+    }, [
       e.isIndented ? (l(), s("div", {
         key: 0,
-        class: f(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
-        S(t(x), { class: "has-text-grey rotate-135" })
+        S(t(D), { class: "has-text-grey rotate-135" })
       ], 2)) : o("", !0),
       i("div", null, [
         K(i("input", {
@@ -220,31 +224,31 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           "onUpdate:modelValue": L[0] || (L[0] = (h) => r.value = h),
           disabled: e.isDisabled || e.isLocked,
           "aria-describedby": e.help ? t(b) : void 0
-        }, null, 8, ne), [
-          [W, r.value]
+        }, null, 8, se), [
+          [H, r.value]
         ]),
         i("label", {
           tabindex: "0",
           for: e.fieldName,
-          class: f(["label", e.labelClass]),
-          onKeypress: E(N(m, ["prevent"]), ["space"])
+          class: u(["label", e.labelClass]),
+          onKeypress: E(p(m, ["prevent"]), ["space"])
         }, [
-          i("span", oe, [
+          i("span", de, [
             i("span", null, c(k.$t(a.label)), 1),
-            e.isLocked ? (l(), s("span", re, [
-              S(t(C), { class: "icon-size-1" })
+            e.isLocked ? (l(), s("span", oe, [
+              S(t(N), { class: "icon-size-1" })
             ])) : o("", !0)
           ])
-        ], 42, de),
+        ], 42, ne),
         e.help ? (l(), s("p", {
           key: 0,
           id: t(b),
           class: "help"
-        }, c(k.$t(e.help)), 9, ue)) : o("", !0)
+        }, c(k.$t(e.help)), 9, re)) : o("", !0)
       ])
-    ]));
+    ], 2));
   }
-}), ce = { role: "alert" }, fe = ["id"], V = {
+}), ue = { role: "alert" }, ce = ["id"], V = {
   __name: "FormFieldError",
   props: {
     error: {
@@ -262,23 +266,23 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   },
   setup(e) {
     const n = e, { valErrorId: a } = w(n.field);
-    return (y, b) => (l(), s("div", ce, [
+    return (y, b) => (l(), s("div", ue, [
       i("p", {
         id: t(a),
-        class: f(["help", e.alertType])
-      }, c(e.error), 11, fe)
+        class: u(["help", e.alertType])
+      }, c(e.error), 11, ce)
     ]));
   }
-}, me = { class: "field" }, ge = ["for"], be = { class: "icon-text" }, ye = {
+}, fe = { class: "field" }, me = ["for"], ge = { class: "icon-text" }, be = {
   key: 0,
   class: "icon"
-}, he = ["disabled", "id", "type", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], ke = {
+}, ye = ["disabled", "id", "name", "type", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], he = {
   key: 0,
   class: "icon is-small is-left"
-}, ve = {
+}, ke = {
   key: 1,
   class: "icon is-small is-right"
-}, $e = ["id"], kt = /* @__PURE__ */ Object.assign({
+}, ve = ["id"], yt = /* @__PURE__ */ Object.assign({
   inheritAttrs: !1
 }, {
   __name: "FormField",
@@ -348,32 +352,33 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   setup(e) {
     const n = e, { inputId: a } = $(n.inputType, n.fieldName + n.idSuffix), { valErrorId: y } = w(n.fieldName), b = $("legend", n.fieldName).inputId;
     return (d, r) => (l(), s("div", {
-      class: f(["mb-3", { "pt-3": e.hasOffset, "is-flex": e.isIndented }])
+      class: u(["mb-3", { "pt-3": e.hasOffset, "is-flex": e.isIndented }])
     }, [
       e.isIndented ? (l(), s("div", {
         key: 0,
-        class: f(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
-        S(t(x), { class: "has-text-grey rotate-135" })
+        S(t(D), { class: "has-text-grey rotate-135" })
       ], 2)) : o("", !0),
-      i("div", me, [
+      i("div", fe, [
         i("label", {
           for: t(a),
-          class: f(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
+          class: u(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
         }, [
-          i("span", be, [
+          i("span", ge, [
             i("span", null, c(d.$t(n.label)), 1),
-            e.isLocked ? (l(), s("span", ye, [
-              S(t(C), { class: "icon-size-1" })
+            e.isLocked ? (l(), s("span", be, [
+              S(t(N), { class: "icon-size-1" })
             ])) : o("", !0)
           ])
-        ], 10, ge),
+        ], 10, me),
         i("div", {
-          class: f(["control", { "has-icons-left": e.leftIcon, "has-icons-right": e.rightIcon }])
+          class: u(["control", { "has-icons-left": e.leftIcon, "has-icons-right": e.rightIcon }])
         }, [
           i("input", z({
             disabled: e.isDisabled || e.isLocked,
             id: t(a),
+            name: e.fieldName,
             type: e.inputType,
             class: "input",
             value: e.modelValue,
@@ -385,8 +390,8 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
             "aria-describedby": e.help ? t(b) : void 0,
             "aria-invalid": e.errorMessage != null,
             "aria-errormessage": e.errorMessage != null ? t(y) : void 0
-          }), null, 16, he),
-          e.leftIcon ? (l(), s("span", ke, [
+          }), null, 16, ye),
+          e.leftIcon ? (l(), s("span", he, [
             e.leftIcon ? (l(), v(t(O), {
               key: 0,
               name: e.leftIcon,
@@ -395,7 +400,7 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
               color: e.iconColor
             }, null, 8, ["name", "stroke-width", "size", "color"])) : o("", !0)
           ])) : o("", !0),
-          e.rightIcon ? (l(), s("span", ve, [
+          e.rightIcon ? (l(), s("span", ke, [
             e.rightIcon ? (l(), v(t(O), {
               key: 0,
               name: e.rightIcon,
@@ -414,20 +419,20 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           key: 1,
           id: t(b),
           class: "help"
-        }, c(d.$t(e.help)), 9, $e)) : o("", !0)
+        }, c(d.$t(e.help)), 9, ve)) : o("", !0)
       ])
     ], 2));
   }
-}), Se = ["for"], Ie = { class: "icon-text" }, Le = {
+}), $e = ["for"], Se = { class: "icon-text" }, Ie = {
   key: 0,
   class: "icon"
-}, pe = { class: "control has-icons-right" }, Be = ["disabled", "id", "type", "value", "placeholder", "aria-describedby", "aria-invalid", "aria-errormessage"], Ce = ["title"], Ne = ["title"], Ve = {
+}, Le = { class: "control has-icons-right" }, Be = ["disabled", "name", "id", "type", "value", "placeholder", "aria-describedby", "aria-invalid", "aria-errormessage"], Ce = ["title"], Ne = ["title"], pe = {
   key: 0,
   class: "help is-warning"
-}, we = {
+}, Ve = {
   key: 2,
   class: "help"
-}, Me = ["id"], Te = { class: "column is-one-third" }, xe = { class: "has-text-weight-semibold" }, De = { class: "column" }, Fe = { class: "has-text-weight-semibold" }, vt = /* @__PURE__ */ Object.assign({
+}, we = ["id"], Me = { class: "column is-one-third" }, Te = { class: "has-text-weight-semibold" }, De = { class: "column" }, xe = { class: "has-text-weight-semibold" }, ht = /* @__PURE__ */ Object.assign({
   inheritAttrs: !0
 }, {
   __name: "FormPasswordField",
@@ -474,40 +479,38 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
     isLocked: Boolean
   },
   setup(e) {
-    const n = e, { inputId: a } = $(n.inputType, n.fieldName + n.idSuffix), { valErrorId: y } = w(n.fieldName), b = $("legend", n.fieldName).inputId, d = T(n.inputType), r = T(!1), m = B(() => /[a-z]/.test(n.modelValue ?? "")), k = B(() => /[A-Z]/.test(n.modelValue ?? "")), L = B(() => /[0-9]/.test(n.modelValue ?? "")), h = B(() => /[^A-Za-z0-9]/.test(n.modelValue ?? "")), D = B(() => {
-      var u;
-      return ((u = n.modelValue) == null ? void 0 : u.length) >= 8;
-    });
-    function P(u) {
-      typeof u.getModifierState == "function" && (r.value = !!u.getModifierState("CapsLock"));
+    const n = e, { inputId: a } = $(n.inputType, n.fieldName + n.idSuffix), { valErrorId: y } = w(n.fieldName), b = $("legend", n.fieldName).inputId, d = T(n.inputType), r = T(!1), m = C(() => /[a-z]/.test(n.modelValue ?? "")), k = C(() => /[A-Z]/.test(n.modelValue ?? "")), L = C(() => /[0-9]/.test(n.modelValue ?? "")), h = C(() => /[^A-Za-z0-9]/.test(n.modelValue ?? "")), x = C(() => n.modelValue?.length >= 8);
+    function P(f) {
+      typeof f.getModifierState == "function" && (r.value = !!f.getModifierState("CapsLock"));
     }
-    function M(u) {
-      d.value != u && (d.value = u);
+    function M(f) {
+      d.value != f && (d.value = f);
     }
-    return (u, g) => (l(), s("div", {
-      class: f(["field", { "pt-3": e.hasOffset }])
+    return (f, g) => (l(), s("div", {
+      class: u(["field", { "pt-3": e.hasOffset }])
     }, [
       i("label", {
         for: t(a),
         class: "label"
       }, [
-        i("span", Ie, [
-          i("span", null, c(u.$t(n.label)), 1),
-          e.isLocked ? (l(), s("span", Le, [
-            S(t(C), { class: "icon-size-1" })
+        i("span", Se, [
+          i("span", null, c(f.$t(n.label)), 1),
+          e.isLocked ? (l(), s("span", Ie, [
+            S(t(N), { class: "icon-size-1" })
           ])) : o("", !0)
         ])
-      ], 8, Se),
-      i("div", pe, [
+      ], 8, $e),
+      i("div", Le, [
         i("input", z({
           disabled: e.isDisabled || e.isLocked,
+          name: e.fieldName,
           id: t(a),
           type: d.value,
           class: "input",
           value: e.modelValue,
           placeholder: e.placeholder
-        }, u.$attrs, {
-          onInput: g[0] || (g[0] = (p) => u.$emit("update:modelValue", p.target.value)),
+        }, f.$attrs, {
+          onInput: g[0] || (g[0] = (B) => f.$emit("update:modelValue", B.target.value)),
           onKeyup: P,
           "aria-describedby": e.help ? t(b) : void 0,
           "aria-invalid": e.errorMessage != null,
@@ -519,9 +522,9 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           id: "btnTogglePassword",
           tabindex: "0",
           class: "icon is-small is-right is-clickable",
-          onKeyup: g[1] || (g[1] = E((p) => M("text"), ["enter"])),
-          onClick: g[2] || (g[2] = (p) => M("text")),
-          title: u.$t("tooltip.reveal_password")
+          onKeyup: g[1] || (g[1] = E((B) => M("text"), ["enter"])),
+          onClick: g[2] || (g[2] = (B) => M("text")),
+          title: f.$t("tooltip.reveal_password")
         }, [
           S(t(X))
         ], 40, Ce)) : (l(), s("span", {
@@ -530,72 +533,72 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           id: "btnTogglePassword",
           tabindex: "0",
           class: "icon is-small is-right is-clickable",
-          onKeyup: g[3] || (g[3] = E((p) => M("password"), ["enter"])),
-          onClick: g[4] || (g[4] = (p) => M("password")),
-          title: u.$t("tooltip.hide_password")
+          onKeyup: g[3] || (g[3] = E((B) => M("password"), ["enter"])),
+          onClick: g[4] || (g[4] = (B) => M("password")),
+          title: f.$t("tooltip.hide_password")
         }, [
           S(t(Y))
         ], 40, Ne))
       ]),
-      r.value ? (l(), s("p", Ve, c(u.$t("message.caps_lock_is_on")), 1)) : o("", !0),
+      r.value ? (l(), s("p", pe, c(f.$t("message.caps_lock_is_on")), 1)) : o("", !0),
       e.errorMessage != null ? (l(), v(t(V), {
         key: 1,
         error: e.errorMessage,
         field: e.fieldName
       }, null, 8, ["error", "field"])) : o("", !0),
-      e.help ? (l(), s("p", we, c(u.$t(e.help)), 1)) : o("", !0),
+      e.help ? (l(), s("p", Ve, c(f.$t(e.help)), 1)) : o("", !0),
       e.showRules ? (l(), s("div", {
         key: 3,
         id: t(b),
         class: "columns is-mobile is-size-7 mt-0"
       }, [
-        i("div", Te, [
-          i("span", xe, c(u.$t("message.mandatory_rules")), 1),
+        i("div", Me, [
+          i("span", Te, c(f.$t("message.mandatory_rules")), 1),
           g[5] || (g[5] = i("br", null, null, -1)),
           i("span", {
-            class: f(["is-underscored", { "is-dot": D.value }]),
+            class: u(["is-underscored", { "is-dot": x.value }]),
             id: "valPwdIsLongEnough"
           }, null, 2),
-          I(c(u.$t("message.is_long_enough")), 1),
+          I(c(f.$t("message.is_long_enough")), 1),
           g[6] || (g[6] = i("br", null, null, -1))
         ]),
         i("div", De, [
-          i("span", Fe, c(u.$t("message.optional_rules_you_should_follow")), 1),
+          i("span", xe, c(f.$t("message.optional_rules_you_should_follow")), 1),
           g[7] || (g[7] = i("br", null, null, -1)),
           i("span", {
-            class: f(["is-underscored", { "is-dot": m.value }]),
+            class: u(["is-underscored", { "is-dot": m.value }]),
             id: "valPwdHasLowerCase"
           }, null, 2),
-          I(c(u.$t("message.has_lower_case")), 1),
+          I(c(f.$t("message.has_lower_case")), 1),
           g[8] || (g[8] = i("br", null, null, -1)),
           i("span", {
-            class: f(["is-underscored", { "is-dot": k.value }]),
+            class: u(["is-underscored", { "is-dot": k.value }]),
             id: "valPwdHasUpperCase"
           }, null, 2),
-          I(c(u.$t("message.has_upper_case")), 1),
+          I(c(f.$t("message.has_upper_case")), 1),
           g[9] || (g[9] = i("br", null, null, -1)),
           i("span", {
-            class: f(["is-underscored", { "is-dot": h.value }]),
+            class: u(["is-underscored", { "is-dot": h.value }]),
             id: "valPwdHasSpecialChar"
           }, null, 2),
-          I(c(u.$t("message.has_special_char")), 1),
+          I(c(f.$t("message.has_special_char")), 1),
           g[10] || (g[10] = i("br", null, null, -1)),
           i("span", {
-            class: f(["is-underscored", { "is-dot": L.value }]),
+            class: u(["is-underscored", { "is-dot": L.value }]),
             id: "valPwdHasNumber"
           }, null, 2),
-          I(c(u.$t("message.has_number")), 1)
+          I(c(f.$t("message.has_number")), 1)
         ])
-      ], 8, Me)) : o("", !0)
+      ], 8, we)) : o("", !0)
     ], 2));
   }
-}), ze = { class: "field is-flex" }, Pe = ["for"], Ee = ["disabled", "id", "type", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], Oe = {
+}), Fe = { class: "field is-flex" }, ze = ["for"], Pe = ["disabled", "id", "type", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], Ee = {
   key: 0,
   class: "control"
-}, qe = ["title"], Ae = { class: "icon" }, Ke = {
+}, Oe = ["title"], qe = { class: "icon" }, Ae = {
   key: 1,
   class: "control"
-}, Re = ["title"], Ue = { class: "icon has-text-danger" }, je = ["id"], $t = /* @__PURE__ */ Object.assign({
+}, Ke = ["title"], Re = { class: "icon has-text-danger" }, Ue = ["id"], kt = /* @__PURE__ */ Object.assign({
   inheritAttrs: !1
 }, {
   __name: "FormProtectedField",
@@ -653,41 +656,41 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   },
   emits: ["update:modelValue"],
   setup(e, { emit: n }) {
-    const a = e, { inputId: y } = $(a.inputType, a.fieldName + a.idSuffix), { valErrorId: b } = w(a.fieldName), d = $("legend", a.fieldName).inputId, r = T(a.enableProtection), m = T(!1), k = T(0), L = B(() => !!(a.isDisabled || a.isLocked || a.enableProtection == !0 && r.value == !0)), h = n;
-    function D(u) {
-      const g = u.target.value.replace(/\s+/g, "");
+    const a = e, { inputId: y } = $(a.inputType, a.fieldName + a.idSuffix), { valErrorId: b } = w(a.fieldName), d = $("legend", a.fieldName).inputId, r = T(a.enableProtection), m = T(!1), k = T(0), L = C(() => !!(a.isDisabled || a.isLocked || a.enableProtection == !0 && r.value == !0)), h = n;
+    function x(f) {
+      const g = f.target.value.replace(/\s+/g, "");
       h("update:modelValue", g);
     }
-    function P(u) {
-      let g = u.target.value;
+    function P(f) {
+      let g = f.target.value;
       m.value = g.includes(" "), h("update:modelValue", g);
     }
-    function M(u) {
-      m.value = u.target.value.includes(" "), k.value += 1;
+    function M(f) {
+      m.value = f.target.value.includes(" "), k.value += 1;
     }
-    return (u, g) => (l(), s("div", ze, [
+    return (f, g) => (l(), s("div", Fe, [
       e.isIndented ? (l(), s("div", {
         key: 0,
-        class: f(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
-        S(t(x), { class: "has-text-grey rotate-135" })
+        S(t(D), { class: "has-text-grey rotate-135" })
       ], 2)) : o("", !0),
       i("div", null, [
         i("label", {
           for: t(y),
-          class: f(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
+          class: u(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
         }, [
-          I(c(u.$t(a.label)), 1),
-          e.isLocked ? (l(), v(t(C), {
+          I(c(f.$t(a.label)), 1),
+          e.isLocked ? (l(), v(t(N), {
             key: 0,
             class: "ml-2 icon-size-1"
           })) : o("", !0)
-        ], 10, Pe),
+        ], 10, ze),
         i("div", {
-          class: f(["field has-addons mb-0", { "pt-3": e.hasOffset }])
+          class: u(["field has-addons mb-0", { "pt-3": e.hasOffset }])
         }, [
           i("div", {
-            class: f(["control", { "is-expanded": e.isExpanded }])
+            class: u(["control", { "is-expanded": e.isExpanded }])
           }, [
             (l(), s("input", z({
               key: k.value,
@@ -697,40 +700,40 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
               class: "input",
               value: e.modelValue,
               placeholder: e.placeholder
-            }, u.$attrs, {
+            }, f.$attrs, {
               onInput: P,
-              onChange: D,
+              onChange: x,
               onBlur: M,
               maxlength: e.maxLength,
               "aria-describedby": e.help ? t(d) : void 0,
               "aria-invalid": e.errorMessage != null,
               "aria-errormessage": e.errorMessage != null ? t(b) : void 0
-            }), null, 16, Ee))
+            }), null, 16, Pe))
           ], 2),
           e.enableProtection && !e.isLocked ? (l(), v(t(j), { key: 0 }, {
-            default: F(({ mode: p }) => [
-              r.value ? (l(), s("div", Oe, [
+            default: F(({ mode: B }) => [
+              r.value ? (l(), s("div", Ee, [
                 i("button", {
                   type: "button",
-                  class: f(["button field-lock", { "is-dark": p == "dark" }]),
-                  onClick: g[0] || (g[0] = N((G) => r.value = !1, ["stop"])),
-                  title: u.$t("tooltip.unlock")
+                  class: u(["button field-lock", { "is-dark": B == "dark" }]),
+                  onClick: g[0] || (g[0] = p((W) => r.value = !1, ["stop"])),
+                  title: f.$t("tooltip.unlock")
                 }, [
-                  i("span", Ae, [
-                    S(t(C))
+                  i("span", qe, [
+                    S(t(N))
                   ])
-                ], 10, qe)
-              ])) : (l(), s("div", Ke, [
+                ], 10, Oe)
+              ])) : (l(), s("div", Ae, [
                 i("button", {
                   type: "button",
-                  class: f(["button field-unlock", { "is-dark": p == "dark" }]),
-                  onClick: g[1] || (g[1] = N((G) => r.value = !0, ["stop"])),
-                  title: u.$t("tooltip.lock")
+                  class: u(["button field-unlock", { "is-dark": B == "dark" }]),
+                  onClick: g[1] || (g[1] = p((W) => r.value = !0, ["stop"])),
+                  title: f.$t("tooltip.lock")
                 }, [
-                  i("span", Ue, [
+                  i("span", Re, [
                     S(t(_))
                   ])
-                ], 10, Re)
+                ], 10, Ke)
               ]))
             ]),
             _: 1
@@ -738,7 +741,7 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
         ], 2),
         m.value ? (l(), v(t(V), {
           key: 0,
-          error: u.$t("error.spaces_are_ignored"),
+          error: f.$t("error.spaces_are_ignored"),
           field: "spaces",
           alertType: "is-warning"
         }, null, 8, ["error"])) : o("", !0),
@@ -751,13 +754,13 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           key: 2,
           id: t(d),
           class: "help"
-        }, c(u.$t(e.help)), 9, je)) : o("", !0)
+        }, c(f.$t(e.help)), 9, Ue)) : o("", !0)
       ])
     ]));
   }
-}), Ge = { class: "field is-flex" }, He = ["for"], We = { class: "control" }, Ze = { class: "select" }, Je = ["id", "disabled", "aria-describedby", "aria-invalid", "aria-errormessage"], Qe = ["value"], Xe = ["id"], St = {
+}), je = { class: "field is-flex" }, We = ["for"], Ge = { class: "control" }, He = ["id", "name", "disabled", "aria-describedby", "aria-invalid", "aria-errormessage"], Ze = ["value"], Je = ["id"], vt = {
   __name: "FormSelect",
-  props: /* @__PURE__ */ Z({
+  props: /* @__PURE__ */ Q({
     label: {
       type: String,
       default: ""
@@ -779,6 +782,10 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
     isIndented: Boolean,
     isDisabled: Boolean,
     isLocked: Boolean,
+    isLoading: {
+      type: Boolean,
+      default: !1
+    },
     idSuffix: {
       type: String,
       default: ""
@@ -789,29 +796,32 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const n = J(e, "modelValue"), a = e, { inputId: y } = $("select", a.fieldName + a.idSuffix), { valErrorId: b } = w(a.fieldName), d = $("legend", a.fieldName + a.idSuffix).inputId;
-    return (r, m) => (l(), s("div", Ge, [
+    const n = Z(e, "modelValue"), a = e, { inputId: y } = $("select", a.fieldName + a.idSuffix), { valErrorId: b } = w(a.fieldName), d = $("legend", a.fieldName + a.idSuffix).inputId;
+    return (r, m) => (l(), s("div", je, [
       e.isIndented ? (l(), s("div", {
         key: 0,
-        class: f(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
-        S(t(x), { class: "has-text-grey rotate-135" })
+        S(t(D), { class: "has-text-grey rotate-135" })
       ], 2)) : o("", !0),
       i("div", null, [
         i("label", {
           for: t(y),
-          class: f(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
+          class: u(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
         }, [
           I(c(r.$t(a.label)), 1),
-          e.isLocked ? (l(), v(t(C), {
+          e.isLocked ? (l(), v(t(N), {
             key: 0,
             class: "ml-2 icon-size-1"
           })) : o("", !0)
-        ], 10, He),
-        i("div", We, [
-          i("div", Ze, [
+        ], 10, We),
+        i("div", Ge, [
+          i("div", {
+            class: u(["select", { "is-loading": e.isLoading == !0 }])
+          }, [
             K(i("select", {
               id: t(y),
+              name: e.fieldName,
               "onUpdate:modelValue": m[0] || (m[0] = (k) => n.value = k),
               disabled: e.isDisabled || e.isLocked,
               "aria-describedby": e.help ? t(d) : void 0,
@@ -821,11 +831,11 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
               (l(!0), s(R, null, U(e.options, (k) => (l(), s("option", {
                 key: k.value,
                 value: k.value
-              }, c(r.$t(k.text)), 9, Qe))), 128))
-            ], 8, Je), [
-              [Q, n.value]
+              }, c(r.$t(k.text)), 9, Ze))), 128))
+            ], 8, He), [
+              [J, n.value]
             ])
-          ]),
+          ], 2),
           A(r.$slots, "default")
         ]),
         e.errorMessage != null ? (l(), v(t(V), {
@@ -837,11 +847,11 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           key: 1,
           id: t(d),
           class: "help"
-        }, c(r.$t(e.help)), 9, Xe)) : o("", !0)
+        }, c(r.$t(e.help)), 9, Je)) : o("", !0)
       ])
     ]));
   }
-}, Ye = ["for"], _e = ["disabled", "id", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], et = ["id"], It = /* @__PURE__ */ Object.assign({
+}, Qe = ["for"], Xe = ["disabled", "name", "id", "value", "placeholder", "maxlength", "aria-describedby", "aria-invalid", "aria-errormessage"], Ye = ["id"], $t = /* @__PURE__ */ Object.assign({
   inheritAttrs: !1
 }, {
   __name: "FormTextarea",
@@ -899,16 +909,16 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   setup(e) {
     const n = e, { inputId: a } = $(n.inputType, n.fieldName + n.idSuffix), { valErrorId: y } = w(n.fieldName), b = $("legend", n.fieldName).inputId;
     return (d, r) => (l(), s("div", {
-      class: f(["mb-3", { "pt-3": e.hasOffset, "is-flex": e.isIndented }])
+      class: u(["mb-3", { "pt-3": e.hasOffset, "is-flex": e.isIndented }])
     }, [
       e.isIndented ? (l(), s("div", {
         key: 0,
-        class: f(["mx-2 pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["mx-2 pr-1", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
-        S(t(x), { class: "has-text-grey rotate-135" })
+        S(t(D), { class: "has-text-grey rotate-135" })
       ], 2)) : o("", !0),
       i("div", {
-        class: f(["field", { "is-flex-grow-5": e.isIndented }])
+        class: u(["field", { "is-flex-grow-5": e.isIndented }])
       }, [
         e.label ? (l(), s("label", {
           key: 0,
@@ -916,16 +926,17 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           class: "label"
         }, [
           I(c(d.$t(n.label)), 1),
-          e.isLocked ? (l(), v(t(C), {
+          e.isLocked ? (l(), v(t(N), {
             key: 0,
             class: "ml-2 icon-size-1"
           })) : o("", !0)
-        ], 8, Ye)) : o("", !0),
+        ], 8, Qe)) : o("", !0),
         i("div", {
-          class: f(["control", { "has-icons-left": e.leftIcon, "has-icons-right": e.rightIcon }])
+          class: u(["control", { "has-icons-left": e.leftIcon, "has-icons-right": e.rightIcon }])
         }, [
           i("textarea", z({
             disabled: e.isDisabled || e.isLocked,
+            name: e.fieldName,
             id: t(a),
             class: ["textarea has-fixed-size", e.fontSize],
             value: e.modelValue,
@@ -937,7 +948,7 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
             "aria-describedby": e.help ? t(b) : void 0,
             "aria-invalid": e.errorMessage != null,
             "aria-errormessage": e.errorMessage != null ? t(y) : void 0
-          }), null, 16, _e)
+          }), null, 16, Xe)
         ], 2),
         e.errorMessage != null ? (l(), v(t(V), {
           key: 1,
@@ -948,14 +959,14 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
           key: 2,
           id: t(b),
           class: "help"
-        }, c(d.$t(e.help)), 9, et)) : o("", !0)
+        }, c(d.$t(e.help)), 9, Ye)) : o("", !0)
       ], 2)
     ], 2));
   }
-}), tt = ["aria-describedby", "aria-invalid", "aria-errormessage"], lt = ["id", "title", "aria-checked", "disabled", "onClick"], at = ["id", "checked", "value", "disabled"], it = {
+}), _e = ["aria-describedby", "aria-invalid", "aria-errormessage"], et = ["id", "title", "aria-checked", "disabled", "onClick"], tt = ["id", "checked", "value", "disabled"], lt = {
   key: 0,
   class: "is-block is-size-7"
-}, st = ["for"], nt = ["id"], Lt = {
+}, at = ["for"], it = ["id"], St = {
   __name: "FormToggle",
   props: {
     modelValue: [String, Number, Boolean],
@@ -987,14 +998,14 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
       y("update:modelValue", m);
     }
     return (m, k) => (l(), s("div", {
-      class: f(["field", { "pt-3": e.hasOffset }])
+      class: u(["field", { "pt-3": e.hasOffset }])
     }, [
       e.label ? (l(), s("span", {
         key: 0,
-        class: f(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
+        class: u(["label", { "is-opacity-5": e.isDisabled || e.isLocked }])
       }, [
         I(c(m.$t(a.label)), 1),
-        e.isLocked ? (l(), v(t(C), {
+        e.isLocked ? (l(), v(t(N), {
           key: 0,
           class: "ml-2 icon-size-1"
         })) : o("", !0)
@@ -1014,15 +1025,15 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
               id: t($)("button", e.fieldName + h.value).inputId,
               role: "radio",
               type: "button",
-              class: f(["button", {
+              class: u(["button", {
                 "is-link": e.modelValue === h.value,
-                "is-dark": L == "dark",
+                "is-dark": L == "dark" && e.modelValue !== h.value,
                 "is-multiline": h.legend
               }]),
               title: h.title ? m.$t(h.title) : m.$t(h.text),
               "aria-checked": e.modelValue === h.value,
               disabled: e.isDisabled || e.isLocked,
-              onClick: N((D) => r(h.value), ["stop"])
+              onClick: p((x) => r(h.value), ["stop"])
             }, [
               i("input", {
                 id: t($)("radio", h.value).inputId,
@@ -1031,8 +1042,8 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
                 checked: e.modelValue === h.value,
                 value: h.value,
                 disabled: e.isDisabled || e.isLocked
-              }, null, 8, at),
-              h.legend ? (l(), s("span", it, c(m.$t(h.legend)), 1)) : o("", !0),
+              }, null, 8, tt),
+              h.legend ? (l(), s("span", lt, c(m.$t(h.legend)), 1)) : o("", !0),
               h.icon ? (l(), v(t(O), {
                 key: 1,
                 name: h.icon,
@@ -1041,12 +1052,12 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
               i("label", {
                 for: t($)("button", e.fieldName + h.value).inputId,
                 class: "is-clickable"
-              }, c(m.$t(h.text)), 9, st)
-            ], 10, lt))), 128))
+              }, c(m.$t(h.text)), 9, at)
+            ], 10, et))), 128))
           ]),
           _: 1
         })
-      ], 8, tt),
+      ], 8, _e),
       e.errorMessage != null ? (l(), v(t(V), {
         key: 1,
         error: e.errorMessage,
@@ -1056,16 +1067,16 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
         key: 2,
         id: t(d),
         class: "help"
-      }, c(m.$t(a.help)), 9, nt)) : o("", !0)
+      }, c(m.$t(a.help)), 9, it)) : o("", !0)
     ], 2));
   }
-}, dt = {
+}, st = {
   key: 0,
   class: "control"
-}, ot = ["aria-label"], rt = ["aria-label"], ut = {
+}, nt = ["aria-label"], dt = ["aria-label"], ot = {
   key: 1,
   class: "control"
-}, pt = {
+}, It = {
   __name: "NavigationButton",
   props: {
     currentPageTitle: {
@@ -1099,40 +1110,40 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   },
   emits: ["closed", "goback", "canceled"],
   setup(e, { emit: n }) {
-    const a = ee(), y = e, b = B(() => "button" + (a.value === "dark" && y.isText == !1 && y.isCapture == !1 ? " is-dark" : "") + (y.isText == !0 ? " is-text" : "") + (y.isCapture == !0 ? " is-large is-warning" : "") + (y.isRounded == !0 ? " is-rounded" : ""));
-    return (d, r) => e.useLinkTag ? (l(), s("p", dt, [
+    const a = ee(), y = e, b = C(() => "button" + (a.value === "dark" && y.isText == !1 && y.isCapture == !1 ? " is-dark" : "") + (y.isText == !0 ? " is-text" : "") + (y.isCapture == !0 ? " is-large is-warning" : "") + (y.isRounded == !0 ? " is-rounded" : ""));
+    return (d, r) => e.useLinkTag ? (l(), s("p", st, [
       e.action == "close" ? (l(), s("a", {
         key: 0,
         id: "lnkClose",
-        onClick: r[0] || (r[0] = N((m) => d.$emit("closed"), ["prevent"])),
-        class: f(b.value),
+        onClick: r[0] || (r[0] = p((m) => d.$emit("closed"), ["prevent"])),
+        class: u(b.value),
         tabindex: "0",
         role: "button",
         "aria-label": d.$t("tooltip.close_the_x_page", { pagetitle: e.currentPageTitle })
-      }, c(d.$t("label.close")), 11, ot)) : e.action == "back" ? (l(), s("a", {
+      }, c(d.$t("label.close")), 11, nt)) : e.action == "back" ? (l(), s("a", {
         key: 1,
         id: "lnkBack",
-        onClick: r[1] || (r[1] = N((m) => d.$emit("goback"), ["prevent"])),
-        class: f(b.value),
+        onClick: r[1] || (r[1] = p((m) => d.$emit("goback"), ["prevent"])),
+        class: u(b.value),
         "aria-label": d.$t("tooltip.go_back_to_the_x_page", { pagetitle: e.previousPageTitle })
-      }, c(d.$t("label.back")), 11, rt)) : e.action == "cancel" ? (l(), s("a", {
+      }, c(d.$t("label.back")), 11, dt)) : e.action == "cancel" ? (l(), s("a", {
         key: 2,
         id: "lnkCancel",
-        onClick: r[2] || (r[2] = N((m) => d.$emit("canceled"), ["prevent"])),
-        class: f(b.value)
+        onClick: r[2] || (r[2] = p((m) => d.$emit("canceled"), ["prevent"])),
+        class: u(b.value)
       }, c(d.$t("label.cancel")), 3)) : o("", !0)
-    ])) : (l(), s("p", ut, [
+    ])) : (l(), s("p", ot, [
       e.action == "close" ? (l(), s("button", {
         key: 0,
         id: "btnClose",
-        class: f(b.value),
+        class: u(b.value),
         onClick: r[3] || (r[3] = (m) => d.$emit("closed")),
         type: "button"
       }, c(d.$t("label.close")), 3)) : o("", !0),
       e.action == "cancel" ? (l(), s("button", {
         key: 1,
         id: "btnCancel",
-        class: f(b.value),
+        class: u(b.value),
         onClick: r[4] || (r[4] = (m) => d.$emit("canceled")),
         type: "button"
       }, c(d.$t("label.cancel")), 3)) : o("", !0)
@@ -1140,15 +1151,15 @@ const se = { class: "field is-flex" }, ne = ["id", "name", "disabled", "aria-des
   }
 };
 export {
-  yt as FormButtons,
-  ht as FormCheckbox,
-  kt as FormField,
+  gt as FormButtons,
+  bt as FormCheckbox,
+  yt as FormField,
   V as FormFieldError,
-  vt as FormPasswordField,
-  $t as FormProtectedField,
-  St as FormSelect,
-  It as FormTextarea,
-  Lt as FormToggle,
-  pt as NavigationButton,
+  ht as FormPasswordField,
+  kt as FormProtectedField,
+  vt as FormSelect,
+  $t as FormTextarea,
+  St as FormToggle,
+  It as NavigationButton,
   q as VueButton
 };
